@@ -4,50 +4,90 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Game Portal</title>
+<title>Tavnana UBG</title>
 
 <style>
+/* =====================================
+   BANANA THEME
+===================================== */
+
 :root {
-    --bg: #12151c;
-    --surface: rgba(30, 36, 48, 0.72);
-    --surface-hover: rgba(42, 50, 66, 0.92);
-    --border: rgba(255, 255, 255, 0.09);
+    --bg: #101521;
+    --surface: rgba(29, 39, 57, 0.86);
+    --surface-hover: rgba(43, 58, 83, 0.96);
+    --border: rgba(96, 165, 250, 0.2);
     --accent: #3b82f6;
-    --accent-glow: rgba(59, 130, 246, 0.35);
-    --text: #f3f4f6;
-    --text-muted: #9ca3af;
+    --accent2: #22d3ee;
+    --accent-glow: rgba(59, 130, 246, 0.4);
+    --text: #f1f5ff;
+    --text-muted: #9baac3;
     --status: #f87171;
-    --shadow: 0 10px 25px -5px rgba(0,0,0,0.45);
-    --particle-rgb: 59, 130, 246;
+    --shadow: 0 12px 35px rgba(0,0,0,0.35);
+    --particle-rgb: 70, 155, 255;
 }
 
+/* =====================================
+   TAVBAV THEME
+===================================== */
+
 body.tavbav {
-    --bg: #e6e2f0;
-    --surface: rgba(248,246,253,0.78);
-    --surface-hover: rgba(255,255,255,0.96);
-    --border: rgba(124,58,237,0.16);
-    --accent: #7c3aed;
-    --accent-glow: rgba(124,58,237,0.28);
-    --text: #1f1933;
-    --text-muted: #5c5375;
-    --status: #dc2626;
-    --shadow: 0 10px 25px -5px rgba(68,43,120,0.14);
-    --particle-rgb: 124, 58, 237;
+    --bg: #f8dce9;
+    --surface: rgba(255, 239, 248, 0.88);
+    --surface-hover: rgba(255, 225, 241, 0.98);
+    --border: rgba(236, 72, 153, 0.25);
+    --accent: #ec4899;
+    --accent2: #a855f7;
+    --accent-glow: rgba(236, 72, 153, 0.35);
+    --text: #51233e;
+    --text-muted: #a15b80;
+    --status: #db2777;
+    --shadow: 0 12px 35px rgba(190, 65, 130, 0.15);
+    --particle-rgb: 236, 72, 153;
 }
+
+/* =====================================
+   GLOBAL
+===================================== */
 
 * {
     box-sizing: border-box;
 }
 
 body {
-    font-family: 'Inter',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
-    background: var(--bg);
+    font-family: 'Inter', system-ui, sans-serif;
+    background:
+        radial-gradient(ellipse at 10% 10%, rgba(37,99,235,0.16), transparent 40%),
+        radial-gradient(ellipse at 90% 80%, rgba(6,182,212,0.11), transparent 40%),
+        var(--bg);
     color: var(--text);
     margin: 0;
     padding: 28px 24px;
     min-height: 100vh;
-    transition: background 0.35s ease,color 0.35s ease;
     overflow-x: hidden;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+body.tavbav {
+    background:
+        radial-gradient(ellipse at 10% 10%, rgba(236,72,153,0.2), transparent 45%),
+        radial-gradient(ellipse at 90% 80%, rgba(168,85,247,0.16), transparent 45%),
+        radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.35), transparent 70%),
+        var(--bg);
+}
+
+/* Background decorations */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.22;
+    background-image:
+        radial-gradient(circle, var(--accent) 1px, transparent 1.5px);
+    background-size: 35px 35px;
+    mask-image: linear-gradient(to bottom, black, transparent 95%);
 }
 
 #bg-particles {
@@ -59,12 +99,59 @@ body {
     pointer-events: none;
 }
 
+/* =====================================
+   MAIN CONTAINER
+===================================== */
+
 .container {
     position: relative;
     z-index: 1;
     max-width: 1380px;
     margin: 0 auto;
 }
+
+/* =====================================
+   HEADER
+===================================== */
+
+#brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+    padding: 8px 4px;
+}
+
+#brand-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    font-size: 25px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    box-shadow: 0 5px 25px var(--accent-glow);
+    transform: rotate(-5deg);
+}
+
+#brand-name {
+    font-size: 25px;
+    font-weight: 850;
+    letter-spacing: -1px;
+}
+
+#brand-subtitle {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: 3px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* =====================================
+   STATUS
+===================================== */
 
 #status {
     color: var(--status);
@@ -73,32 +160,48 @@ body {
     font-size: 14px;
 }
 
+/* =====================================
+   TOP BAR
+===================================== */
+
 #top-bar {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 14px;
-    margin-bottom: 24px;
-    padding: 14px 18px;
+    margin-bottom: 22px;
+    padding: 15px 18px;
     background: var(--surface);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 18px;
     box-shadow: var(--shadow);
-    transition: 0.35s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+#top-bar::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 8%;
+    right: 8%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+    opacity: 0.9;
 }
 
 #search {
     flex: 1;
     min-width: 220px;
-    max-width: 420px;
-    padding: 11px 16px;
+    max-width: 500px;
+    padding: 12px 17px;
     font-size: 15px;
-    border-radius: 11px;
+    border-radius: 12px;
     border: 1px solid var(--border);
-    background: rgba(128,128,128,0.08);
+    background: rgba(0,0,0,0.12);
     color: var(--text);
     outline: none;
     transition: 0.25s ease;
@@ -111,36 +214,132 @@ body {
 #search:focus {
     border-color: var(--accent);
     box-shadow: 0 0 0 3px var(--accent-glow);
+    background: rgba(0,0,0,0.17);
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.btn {
+    padding: 11px 17px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.22s ease;
+    backdrop-filter: blur(10px);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    background: var(--surface-hover);
+    border-color: var(--accent);
+    box-shadow: 0 5px 20px var(--accent-glow);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+#theme-toggle {
+    background: linear-gradient(135deg, var(--surface), var(--surface-hover));
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* =====================================
+   GAME SECTION
+===================================== */
+
+#section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 27px 3px 15px;
+}
+
+#section-title {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+}
+
+#game-count {
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
 }
 
 #game-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill,minmax(175px,1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 17px;
 }
 
+/* =====================================
+   GAME CARDS
+===================================== */
+
 .game-card {
-    background: var(--surface);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, var(--surface), rgba(20,30,48,0.55));
+    backdrop-filter: blur(12px);
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 16px;
     cursor: pointer;
     padding: 10px;
     text-align: center;
     box-shadow: var(--shadow);
-    transition: transform 0.25s cubic-bezier(0.22,1,0.36,1),
-                border-color 0.25s ease,
-                background 0.25s ease,
-                box-shadow 0.25s ease;
+    transition:
+        transform 0.28s cubic-bezier(0.22,1,0.36,1),
+        border-color 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+body.tavbav .game-card {
+    background: linear-gradient(145deg, rgba(255,255,255,0.8), rgba(255,224,241,0.75));
+}
+
+.game-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--accent2), transparent);
+    opacity: 0.55;
+}
+
+.game-card::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    top: -75px;
+    right: -65px;
+    background: var(--accent);
+    opacity: 0.09;
+    filter: blur(35px);
+    border-radius: 50%;
+    pointer-events: none;
 }
 
 .game-card:hover {
-    transform: translateY(-5px) scale(1.015);
+    transform: translateY(-6px) scale(1.018);
     background: var(--surface-hover);
     border-color: var(--accent);
-    box-shadow: 0 14px 28px -6px var(--accent-glow);
+    box-shadow: 0 15px 35px -8px var(--accent-glow);
 }
 
 .game-card:active {
@@ -150,9 +349,10 @@ body {
 .thumb-wrap {
     width: 100%;
     aspect-ratio: 1/1;
-    border-radius: 10px;
+    border-radius: 11px;
     overflow: hidden;
     background: rgba(128,128,128,0.12);
+    border: 1px solid var(--border);
 }
 
 .game-card img {
@@ -160,55 +360,33 @@ body {
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
+    transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
 }
 
 .game-card:hover img {
-    transform: scale(1.06);
+    transform: scale(1.07);
 }
 
 .game-title {
     display: block;
-    margin-top: 10px;
+    margin-top: 11px;
     font-size: 14px;
-    font-weight: 600;
-    line-height: 1.3;
+    font-weight: 700;
+    line-height: 1.4;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
+/* =====================================
+   PLAYER
+===================================== */
 
 #player-controls {
     display: none;
     margin-bottom: 14px;
     gap: 10px;
     align-items: center;
-}
-
-.btn {
-    padding: 10px 16px;
-    background: var(--surface);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 600;
-    transition: 0.2s ease;
-}
-
-.btn:hover {
-    transform: translateY(-1px);
-    background: var(--surface-hover);
-    border-color: var(--accent);
-    box-shadow: 0 4px 14px var(--accent-glow);
-}
-
-#theme-toggle {
-    border-color: var(--accent);
-    color: var(--accent);
 }
 
 #game-frame {
@@ -221,17 +399,52 @@ body {
     box-shadow: var(--shadow);
 }
 
+/* =====================================
+   FOOTER DECORATIONS
+===================================== */
+
+#footer {
+    margin-top: 45px;
+    padding: 18px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+#footer span {
+    color: var(--accent);
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
 @media(max-width:600px) {
     body {
-        padding: 16px 12px;
+        padding: 17px 12px;
     }
 
     #game-list {
-        grid-template-columns: repeat(auto-fill,minmax(135px,1fr));
+        grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+        gap: 12px;
+    }
+
+    #brand-name {
+        font-size: 21px;
     }
 
     #game-frame {
         height: 75vh;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
     }
 }
 </style>
@@ -243,28 +456,48 @@ body {
 
 <div class="container">
 
+    <header id="brand">
+        <div id="brand-icon">✦</div>
+        <div>
+            <div id="brand-name">Tavnana UBG</div>
+            <div id="brand-subtitle">Your little corner of games</div>
+        </div>
+    </header>
+
     <div id="status">Loading games...</div>
 
     <div id="top-bar">
-        <input type="text" id="search" placeholder="Search games...">
+        <input id="search" type="text" placeholder="⌕  Search games...">
         <button id="theme-toggle" class="btn">Theme: Banana</button>
+    </div>
+
+    <div id="section-heading">
+        <div id="section-title">✧ Game Library</div>
+        <div id="game-count">Loading...</div>
     </div>
 
     <div id="game-list"></div>
 
     <div id="player-controls">
         <button class="btn" id="back-button">← Back to Games</button>
-        <button class="btn" id="fullscreen-button">Fullscreen</button>
+        <button class="btn" id="fullscreen-button">⛶ Fullscreen</button>
     </div>
 
     <iframe id="game-frame" allowfullscreen></iframe>
 
+    <footer id="footer">
+        <span>✦</span> Tavnana UBG <span>✦</span>
+        <br><br>
+        Made for playing.
+    </footer>
+
 </div>
 
 <script>
-// ==============================
+
+// =====================================
 // THEME SYSTEM
-// ==============================
+// =====================================
 
 const themeBtn = document.getElementById("theme-toggle");
 
@@ -279,9 +512,7 @@ function applyTheme(theme) {
 
     try {
         localStorage.setItem("portal-theme", theme);
-    } catch (e) {
-        console.warn("Theme persistence unavailable:", e);
-    }
+    } catch (e) {}
 }
 
 function toggleTheme() {
@@ -300,9 +531,9 @@ try {
 applyTheme(savedTheme);
 
 
-// ==============================
-// BACKGROUND PARTICLES
-// ==============================
+// =====================================
+// PARTICLE SYSTEM
+// =====================================
 
 const canvas = document.getElementById("bg-particles");
 const ctx = canvas.getContext("2d");
@@ -322,13 +553,22 @@ function resizeCanvas() {
 }
 
 function createParticle(randomX = true) {
+    const tavbav = document.body.classList.contains("tavbav");
+
+    const types = tavbav
+        ? ["circle", "circle", "star", "heart", "sparkle"]
+        : ["circle", "circle", "star", "square", "sparkle"];
+
     return {
-        x: randomX ? Math.random() * window.innerWidth : -10,
+        x: randomX ? Math.random() * window.innerWidth : -15,
         y: Math.random() * window.innerHeight,
-        radius: Math.random() * 2.6 + 1,
-        speedX: Math.random() * 1.1 + 0.35,
-        speedY: (Math.random() - 0.5) * 0.25,
-        alpha: Math.random() * 0.45 + 0.15
+        radius: Math.random() * (tavbav ? 3 : 2.8) + 1,
+        speedX: Math.random() * 0.75 + 0.15,
+        speedY: (Math.random() - 0.5) * 0.35,
+        alpha: Math.random() * 0.55 + 0.15,
+        type: types[Math.floor(Math.random() * types.length)],
+        rotation: Math.random() * Math.PI * 2,
+        rotationSpeed: (Math.random() - 0.5) * 0.015
     };
 }
 
@@ -336,8 +576,8 @@ function initializeParticles() {
     particles = [];
 
     const count = Math.min(
-        75,
-        Math.floor(window.innerWidth * window.innerHeight / 18000)
+        160,
+        Math.floor(window.innerWidth * window.innerHeight / 6500)
     );
 
     for (let i = 0; i < count; i++) {
@@ -345,30 +585,87 @@ function initializeParticles() {
     }
 }
 
+function drawStar(x, y, radius, rotation) {
+    ctx.beginPath();
+
+    for (let i = 0; i < 10; i++) {
+        const r = i % 2 === 0 ? radius : radius * 0.4;
+        const angle = rotation + i * Math.PI / 5;
+
+        const px = x + Math.cos(angle) * r;
+        const py = y + Math.sin(angle) * r;
+
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+    }
+
+    ctx.closePath();
+    ctx.fill();
+}
+
+function drawHeart(x, y, radius) {
+    ctx.beginPath();
+    ctx.moveTo(x, y + radius * 0.8);
+
+    ctx.bezierCurveTo(
+        x - radius * 1.8, y - radius * 0.4,
+        x - radius * 0.8, y - radius * 1.6,
+        x, y - radius * 0.5
+    );
+
+    ctx.bezierCurveTo(
+        x + radius * 0.8, y - radius * 1.6,
+        x + radius * 1.8, y - radius * 0.4,
+        x, y + radius * 0.8
+    );
+
+    ctx.fill();
+}
+
 function animateParticles() {
     ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
     const rgb = getComputedStyle(document.body)
-        .getPropertyValue("--particle-rgb").trim() || "59,130,246";
+        .getPropertyValue("--particle-rgb").trim() || "70,155,255";
 
     for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
 
         p.x += p.speedX;
         p.y += p.speedY;
+        p.rotation += p.rotationSpeed;
 
         if (p.x - p.radius > window.innerWidth) {
             particles[i] = createParticle(false);
             continue;
         }
 
-        if (p.y < -10) p.y = window.innerHeight + 10;
-        if (p.y > window.innerHeight + 10) p.y = -10;
+        if (p.y < -15) p.y = window.innerHeight + 15;
+        if (p.y > window.innerHeight + 15) p.y = -15;
 
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${rgb},${p.alpha})`;
-        ctx.fill();
+        ctx.save();
+
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = `rgb(${rgb})`;
+
+        if (p.type === "star") {
+            drawStar(p.x, p.y, p.radius * 2.1, p.rotation);
+        } else if (p.type === "heart") {
+            drawHeart(p.x, p.y, p.radius * 1.5);
+        } else if (p.type === "square") {
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation);
+            ctx.fillRect(-p.radius, -p.radius, p.radius * 2, p.radius * 2);
+        } else if (p.type === "sparkle") {
+            ctx.fillRect(p.x - 0.5, p.y - p.radius * 2, 1, p.radius * 4);
+            ctx.fillRect(p.x - p.radius * 2, p.y - 0.5, p.radius * 4, 1);
+        } else {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        ctx.restore();
     }
 
     requestAnimationFrame(animateParticles);
@@ -384,9 +681,9 @@ initializeParticles();
 animateParticles();
 
 
-// ==============================
+// =====================================
 // GAME LOADER
-// ==============================
+// =====================================
 
 const ZONES_URL = "./zones.json";
 
@@ -401,9 +698,10 @@ const gameList = document.getElementById("game-list");
 const frame = document.getElementById("game-frame");
 const controls = document.getElementById("player-controls");
 const topBar = document.getElementById("top-bar");
+const gameCount = document.getElementById("game-count");
 
 
-// Load games from zones.json
+// LOAD GAMES
 
 async function loadGames() {
     try {
@@ -418,33 +716,36 @@ async function loadGames() {
         const data = await response.json();
 
         if (!Array.isArray(data)) {
-            throw new Error("zones.json does not contain an array.");
+            throw new Error("zones.json must contain an array.");
         }
 
         allGames = data;
-
-        statusEl.textContent = "";
 
         renderGames(allGames);
 
     } catch (error) {
         statusEl.textContent = "Failed to load zones.json: " + error.message;
+        gameCount.textContent = "Unavailable";
 
-        console.error("Game loading error:", error);
+        console.error(error);
     }
 }
 
 
-// Render game cards
+// RENDER GAME CARDS
 
 function renderGames(games) {
     gameList.innerHTML = "";
 
-    games.forEach(game => {
-        if (!game || game.id < 0 || !game.name || !game.cover) {
-            return;
-        }
+    const visibleGames = games.filter(game =>
+        game &&
+        game.id >= 0 &&
+        game.name &&
+        game.cover &&
+        game.url
+    );
 
+    visibleGames.forEach(game => {
         const card = document.createElement("button");
         card.className = "game-card";
         card.type = "button";
@@ -470,29 +771,22 @@ function renderGames(games) {
         card.appendChild(thumb);
         card.appendChild(title);
 
-        card.addEventListener("click", () => {
-            launchGame(game);
-        });
+        card.addEventListener("click", () => launchGame(game));
 
         gameList.appendChild(card);
     });
 
-    if (gameList.children.length === 0) {
-        statusEl.textContent = "No games found.";
-    } else {
-        statusEl.textContent = "";
-    }
+    gameCount.textContent = visibleGames.length + " Games";
+
+    statusEl.textContent = visibleGames.length === 0
+        ? "No games found."
+        : "";
 }
 
 
-// Launch selected game
+// LAUNCH GAME
 
 async function launchGame(game) {
-    if (!game.url) {
-        statusEl.textContent = "This game has no URL.";
-        return;
-    }
-
     const gameUrl = game.url.replace("{HTML_URL}", HTML_CDN);
 
     statusEl.textContent = "Loading " + game.name + "...";
@@ -504,10 +798,25 @@ async function launchGame(game) {
             throw new Error("HTTP " + response.status);
         }
 
-        const htmlText = await response.text();
+        let htmlText = await response.text();
+
+        // Make relative game assets resolve from the original game URL.
+        const baseTag = `<base href="${gameUrl}">`;
+
+        if (/<head[^>]*>/i.test(htmlText)) {
+            htmlText = htmlText.replace(
+                /<head([^>]*)>/i,
+                `<head$1>${baseTag}`
+            );
+        } else {
+            htmlText = baseTag + htmlText;
+        }
 
         gameList.style.display = "none";
+        document.getElementById("section-heading").style.display = "none";
         topBar.style.display = "none";
+        document.getElementById("brand").style.display = "none";
+        document.getElementById("footer").style.display = "none";
 
         controls.style.display = "flex";
         frame.style.display = "block";
@@ -518,13 +827,12 @@ async function launchGame(game) {
 
     } catch (error) {
         statusEl.textContent = "Error loading game: " + error.message;
-
-        console.error("Game launch error:", error);
+        console.error(error);
     }
 }
 
 
-// Return to game list
+// CLOSE GAME
 
 function closeGame() {
     frame.srcdoc = "";
@@ -534,13 +842,18 @@ function closeGame() {
     controls.style.display = "none";
 
     gameList.style.display = "grid";
+    document.getElementById("section-heading").style.display = "flex";
     topBar.style.display = "flex";
+    document.getElementById("brand").style.display = "flex";
+    document.getElementById("footer").style.display = "block";
 
     statusEl.textContent = "";
+
+    document.getElementById("search").focus();
 }
 
 
-// Search
+// SEARCH
 
 document.getElementById("search").addEventListener("input", event => {
     const term = event.target.value.toLowerCase().trim();
@@ -553,7 +866,7 @@ document.getElementById("search").addEventListener("input", event => {
 });
 
 
-// Player controls
+// PLAYER BUTTONS
 
 document.getElementById("back-button").addEventListener("click", closeGame);
 
@@ -564,7 +877,7 @@ document.getElementById("fullscreen-button").addEventListener("click", () => {
 });
 
 
-// Start
+// START
 
 loadGames();
 
