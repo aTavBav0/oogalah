@@ -7,6 +7,7 @@
 <title>Tavnana UBG</title>
 
 <style>
+
 :root {
     color-scheme: dark;
     --bg: #0d1729;
@@ -38,6 +39,7 @@ body.tavbav {
 }
 
 * { box-sizing: border-box; }
+
 html { min-height: 100%; }
 
 body {
@@ -74,6 +76,8 @@ body {
     padding: 0 24px 30px;
 }
 
+
+
 #top-bar {
     position: absolute;
     top: 8px;
@@ -102,11 +106,7 @@ body {
     outline: none;
     box-shadow: 0 2px 6px rgba(0,0,0,.16);
 }
-
-#search::placeholder, .import-row input::placeholder {
-    color: #a9b6c9;
-}
-
+#search::placeholder, .import-row input::placeholder { color: #a9b6c9; }
 #search:focus, .import-row input:focus {
     border-color: var(--accent2);
     box-shadow: 0 0 0 2px var(--accent-glow);
@@ -123,12 +123,7 @@ body {
     font-weight: 700;
     transition: background .15s, border-color .15s;
 }
-
-.btn:hover {
-    background: var(--surface);
-    border-color: var(--accent2);
-}
-
+.btn:hover { background: var(--surface); border-color: var(--accent2); }
 .btn:active { transform: translateY(1px); }
 
 #theme-toggle {
@@ -137,7 +132,6 @@ body {
     border-color: var(--border);
     color: var(--text);
 }
-
 #theme-toggle:hover { border-color: var(--accent2); }
 
 #main-tabs {
@@ -160,11 +154,7 @@ body {
     box-shadow: 0 -5px 18px rgba(0,0,0,.2);
     backdrop-filter: blur(10px);
 }
-
-body.tavbav #main-tabs {
-    background: rgba(43,29,49,.97);
-    border-top-color: var(--border);
-}
+body.tavbav #main-tabs { background: rgba(43,29,49,.97); border-top-color: var(--border); }
 
 .tab {
     min-width: 76px;
@@ -183,15 +173,12 @@ body.tavbav #main-tabs {
     font-size: 10px;
     cursor: pointer;
 }
-
 .tab-icon { font-size: 20px; line-height: 1; }
 .tab:hover { color: #fff; background: rgba(255,255,255,.06); }
-
 .tab.active {
     color: #fff;
     background: rgba(65,126,207,.2);
 }
-
 .tab.active .tab-icon { color: var(--accent2); }
 
 #section-heading {
@@ -200,9 +187,7 @@ body.tavbav #main-tabs {
     align-items: center;
     margin: 22px 0 12px;
 }
-
 #section-title { font-size: 19px; font-weight: 800; }
-
 #game-count {
     font-size: 12px;
     color: var(--text-muted);
@@ -213,7 +198,6 @@ body.tavbav #main-tabs {
 }
 
 #games-panel { padding-top: 0; }
-
 #games-panel::before {
     content: "Browse your collection";
     display: block;
@@ -222,7 +206,6 @@ body.tavbav #main-tabs {
     font-weight: 800;
     letter-spacing: -.5px;
 }
-
 #games-panel::after {
     content: "Search for a game or pick one from the library below.";
     display: block;
@@ -236,7 +219,6 @@ body.tavbav #main-tabs {
     grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
     gap: 13px;
 }
-
 .game-card {
     overflow: hidden;
     background: #26364d;
@@ -249,15 +231,12 @@ body.tavbav #main-tabs {
     box-shadow: 0 3px 8px rgba(0,0,0,.16);
     transition: transform .15s, border-color .15s, background .15s;
 }
-
 .game-card:hover {
     background: #30445e;
     border-color: var(--accent2);
     transform: translateY(-2px);
 }
-
 .game-card:active { transform: translateY(0); }
-
 .thumb-wrap {
     width: 100%;
     aspect-ratio: 1 / 1;
@@ -266,14 +245,12 @@ body.tavbav #main-tabs {
     background: #43536a;
     border: 0;
 }
-
 .game-card img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
 }
-
 .game-title {
     display: block;
     min-height: 39px;
@@ -290,7 +267,6 @@ body.tavbav #main-tabs {
 .panel-heading { margin: 22px 0 14px; }
 .panel-heading h2 { margin: 0 0 6px; font-size: 21px; }
 .panel-heading span { color: var(--text-muted); font-size: 13px; }
-
 .tool-box {
     padding: 17px;
     border: 1px solid var(--border);
@@ -298,13 +274,7 @@ body.tavbav #main-tabs {
     background: var(--surface);
     box-shadow: var(--shadow);
 }
-
-.import-row {
-    display: flex;
-    gap: 9px;
-    margin-bottom: 13px;
-}
-
+.import-row { display: flex; gap: 9px; margin-bottom: 13px; }
 .import-row input {
     flex: 1;
     min-width: 0;
@@ -316,13 +286,11 @@ body.tavbav #main-tabs {
     outline: none;
     font-size: 13px;
 }
-
 #music-status, #proxy-status {
     color: var(--text-muted);
     font-size: 13px;
     margin: 10px 0;
 }
-
 #youtube-player-container {
     position: relative;
     width: 100%;
@@ -333,14 +301,7 @@ body.tavbav #main-tabs {
     border-radius: 8px;
     overflow: hidden;
 }
-
-#youtube-player {
-    display: none;
-    width: 100%;
-    height: 100%;
-    border: none;
-}
-
+#youtube-player { display: none; width: 100%; height: 100%; border: none; }
 #youtube-placeholder {
     position: absolute;
     inset: 0;
@@ -351,14 +312,8 @@ body.tavbav #main-tabs {
     color: var(--accent2);
     font-size: 38px;
 }
-
-#youtube-placeholder p {
-    font-size: 13px;
-    color: var(--text-muted);
-}
-
+#youtube-placeholder p { font-size: 13px; color: var(--text-muted); }
 #music-panel h3 { margin-top: 23px; font-size: 15px; }
-
 .music-item {
     display: flex;
     align-items: center;
@@ -370,16 +325,8 @@ body.tavbav #main-tabs {
     border-radius: 8px;
     background: var(--bg);
 }
-
-.music-name {
-    font-size: 13px;
-    font-weight: 650;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
+.music-name { font-size: 13px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; }
 .music-actions { display: flex; gap: 6px; }
-
 .music-actions button {
     padding: 7px 10px;
     border-radius: 6px;
@@ -388,9 +335,7 @@ body.tavbav #main-tabs {
     color: var(--text);
     cursor: pointer;
 }
-
 .music-actions button:hover { border-color: var(--accent2); }
-
 #proxy-frame {
     width: 100%;
     height: 75vh;
@@ -409,14 +354,12 @@ body.tavbav #main-tabs {
     border-radius: 8px;
     background: #080d16;
 }
-
 #player-controls {
     display: none;
     margin-bottom: 12px;
     gap: 9px;
     align-items: center;
 }
-
 #game-frame {
     display: none;
     width: 100%;
@@ -425,32 +368,17 @@ body.tavbav #main-tabs {
     border-radius: 8px;
     background: #000;
 }
-
 @media (max-width: 700px) {
     .container { padding: 0 12px 25px; }
-
     #top-bar {
         position: static;
         transform: none;
         width: 100%;
         margin: 0 0 12px;
     }
-
-    #main-tabs {
-        justify-content: space-around;
-        gap: 2px;
-        min-height: 68px;
-        padding-left: 5px;
-        padding-right: 5px;
-    }
-
+    #main-tabs { justify-content: space-around; gap: 2px; min-height: 68px; padding-left: 5px; padding-right: 5px; }
     .tab { min-width: 65px; padding: 5px 8px; }
-
-    #game-list {
-        grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
-        gap: 9px;
-    }
-
+    #game-list { grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 9px; }
     #games-panel::before { font-size: 21px; }
     #game-frame { height: 75vh; }
     .import-row { flex-wrap: wrap; }
@@ -458,18 +386,12 @@ body.tavbav #main-tabs {
     .import-row .btn { width: 100%; }
     .music-item { flex-wrap: wrap; }
     #proxy-frame { height: 65vh; }
-
-    #tv-movies-frame {
-        height: 72vh;
-        min-height: 420px;
-    }
+    #tv-movies-frame { height: 72vh; min-height: 420px; }
 }
-
 @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        transition-duration: .01ms !important;
-    }
+    *, *::before, *::after { transition-duration: .01ms !important; }
 }
+
 </style>
 </head>
 
@@ -577,7 +499,6 @@ body.tavbav #main-tabs {
 
     <!-- TV / MOVIES -->
     <section id="tv-movies-panel" class="tab-panel" style="display:none">
-
         <div class="panel-heading">
             <h2>TV/Movies</h2>
             <span>Watch from the embedded player</span>
@@ -585,13 +506,12 @@ body.tavbav #main-tabs {
 
         <iframe
             id="tv-movies-frame"
-            src="./movies.html"
+            src="https://breadsci-753.gifcreate.com/#movies"
             title="TV and Movies"
             allow="autoplay; fullscreen; picture-in-picture"
             allowfullscreen
             referrerpolicy="strict-origin-when-cross-origin">
         </iframe>
-
     </section>
 
     <!-- GAME CONTROLS -->
@@ -605,6 +525,54 @@ body.tavbav #main-tabs {
 </div>
 
 <script>
+
+// =========================================
+// TV / MOVIES EMBED CLEANUP (BEST EFFORT)
+// =========================================
+
+const tvMoviesFrame = document.getElementById("tv-movies-frame");
+
+function tryHideMoviesHeaderFooter() {
+    try {
+        const doc = tvMoviesFrame.contentDocument ||
+                    tvMoviesFrame.contentWindow.document;
+
+        if (!doc) return;
+
+        const style = doc.createElement("style");
+        style.textContent = `
+            header,
+            footer,
+            body > header,
+            body > footer,
+            #header,
+            #footer,
+            .header,
+            .footer {
+                display: none !important;
+                visibility: hidden !important;
+                height: 0 !important;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: 0 !important;
+            }
+        `;
+
+        (doc.head || doc.documentElement).appendChild(style);
+
+        doc.querySelectorAll(
+            "header, footer, body > header, body > footer, #header, #footer, .header, .footer"
+        ).forEach(element => {
+            element.remove();
+        });
+    } catch (error) {
+        // Expected when the external website blocks cross-origin iframe access.
+        console.info("The embedded site does not allow header/footer cleanup from this page.");
+    }
+}
+
+tvMoviesFrame.addEventListener("load", tryHideMoviesHeaderFooter);
 
 // =========================================
 // ELEMENTS
@@ -657,6 +625,7 @@ try {
     savedTheme = localStorage.getItem("portal-theme") || "banana";
 } catch (e) {}
 
+
 applyTheme(savedTheme);
 
 
@@ -694,7 +663,7 @@ function switchTab(tabName) {
 
 document.querySelectorAll(".tab").forEach(tab => {
 
-    tab.addEventListener("click", () => {
+    tab.addEventListener("click",() => {
         switchTab(tab.dataset.tab);
     });
 
@@ -740,7 +709,7 @@ async function loadGames() {
         statusEl.textContent = "Failed to load zones.json: " + error.message;
         gameCount.textContent = "Unavailable";
 
-        console.error("Game loading error:", error);
+        console.error("Game loading error:",error);
     }
 }
 
@@ -772,7 +741,7 @@ function renderGames(games) {
 
         const img = document.createElement("img");
 
-        img.src = game.cover.replace("{COVER_URL}", COVER_CDN);
+        img.src = game.cover.replace("{COVER_URL}",COVER_CDN);
         img.loading = "lazy";
         img.alt = game.name;
 
@@ -788,7 +757,7 @@ function renderGames(games) {
         card.appendChild(thumb);
         card.appendChild(title);
 
-        card.addEventListener("click", () => {
+        card.addEventListener("click",() => {
             launchGame(game);
         });
 
@@ -814,7 +783,7 @@ async function launchGame(game) {
         return;
     }
 
-    const gameUrl = game.url.replace("{HTML_URL}", HTML_CDN);
+    const gameUrl = game.url.replace("{HTML_URL}",HTML_CDN);
 
     statusEl.textContent = "Loading " + game.name + "...";
 
@@ -860,7 +829,7 @@ async function launchGame(game) {
     } catch (error) {
 
         statusEl.textContent = "Error loading game: " + error.message;
-        console.error("Game launch error:", error);
+        console.error("Game launch error:",error);
     }
 }
 
@@ -885,25 +854,19 @@ function closeGame() {
     topBar.style.display = "flex";
 
     currentTab = "games";
-
-    document.querySelectorAll(".tab-panel").forEach(panel => {
-        panel.style.display = "none";
-    });
-
+    document.querySelectorAll(".tab-panel").forEach(panel => panel.style.display = "none");
     document.getElementById("games-panel").style.display = "block";
-
     document.querySelectorAll(".tab").forEach(tab => {
         tab.classList.toggle("active", tab.dataset.tab === "games");
     });
-
     statusEl.textContent = "";
 }
 
 document.getElementById("back-button")
-    .addEventListener("click", closeGame);
+    .addEventListener("click",closeGame);
 
 document.getElementById("fullscreen-button")
-    .addEventListener("click", () => {
+    .addEventListener("click",() => {
 
         if (gameFrame.requestFullscreen) {
             gameFrame.requestFullscreen();
@@ -915,7 +878,7 @@ document.getElementById("fullscreen-button")
 // GAME SEARCH
 // =========================================
 
-document.getElementById("search").addEventListener("input", event => {
+document.getElementById("search").addEventListener("input",event => {
 
     const term = event.target.value.toLowerCase().trim();
 
@@ -1046,7 +1009,7 @@ function renderMusic() {
         return;
     }
 
-    savedMusic.forEach((song, index) => {
+    savedMusic.forEach((song,index) => {
 
         const item = document.createElement("div");
         item.className = "music-item";
@@ -1061,7 +1024,7 @@ function renderMusic() {
         const play = document.createElement("button");
         play.textContent = "▶ Play";
 
-        play.addEventListener("click", () => {
+        play.addEventListener("click",() => {
             playMusic(song.id);
         });
 
@@ -1069,9 +1032,9 @@ function renderMusic() {
         remove.textContent = "✕";
         remove.title = "Remove saved video";
 
-        remove.addEventListener("click", () => {
+        remove.addEventListener("click",() => {
 
-            savedMusic.splice(index, 1);
+            savedMusic.splice(index,1);
 
             saveMusic();
             renderMusic();
@@ -1127,9 +1090,9 @@ function importYoutube() {
 }
 
 document.getElementById("import-youtube")
-    .addEventListener("click", importYoutube);
+    .addEventListener("click",importYoutube);
 
-musicInput.addEventListener("keydown", event => {
+musicInput.addEventListener("keydown",event => {
 
     if (event.key === "Enter") {
         importYoutube();
@@ -1167,7 +1130,7 @@ function loadProxy() {
 
         const parsed = new URL(url);
 
-        if (!["http:", "https:"].includes(parsed.protocol)) {
+        if (!["http:","https:"].includes(parsed.protocol)) {
             throw new Error("Invalid protocol");
         }
 
@@ -1184,9 +1147,9 @@ function loadProxy() {
 }
 
 document.getElementById("proxy-go")
-    .addEventListener("click", loadProxy);
+    .addEventListener("click",loadProxy);
 
-proxyInput.addEventListener("keydown", event => {
+proxyInput.addEventListener("keydown",event => {
 
     if (event.key === "Enter") {
         loadProxy();
@@ -1194,10 +1157,10 @@ proxyInput.addEventListener("keydown", event => {
 });
 
 
+
 // =========================================
 // BACKGROUND PARTICLES + CURSOR CONNECTIONS
 // =========================================
-
 (() => {
     const canvas = document.getElementById("bg-particles");
     const ctx = canvas.getContext("2d");
@@ -1248,6 +1211,7 @@ proxyInput.addEventListener("keydown", event => {
             )
         );
 
+        // Keep existing particles on resize to avoid a visible reset.
         if (particles.length > count) {
             particles.length = count;
         }
@@ -1279,6 +1243,7 @@ proxyInput.addEventListener("keydown", event => {
         const maxDistance = SETTINGS.connectionDistance;
         const maxDistanceSquared = maxDistance * maxDistance;
 
+        // Fine, low-contrast links between nearby particles.
         for (let i = 0; i < particles.length; i++) {
             const a = particles[i];
 
@@ -1303,6 +1268,7 @@ proxyInput.addEventListener("keydown", event => {
             }
         }
 
+        // Cursor acts like a temporary node: nearby particles connect to it.
         if (pointer.active) {
             for (const particle of particles) {
                 const dx = particle.x - pointer.x;
@@ -1320,21 +1286,16 @@ proxyInput.addEventListener("keydown", event => {
                     ctx.lineWidth = 0.85;
                     ctx.stroke();
 
+                    // Small node highlight where each wire meets a particle.
                     ctx.beginPath();
-                    ctx.arc(
-                        particle.x,
-                        particle.y,
-                        particle.radius + 1.1,
-                        0,
-                        Math.PI * 2
-                    );
-
+                    ctx.arc(particle.x, particle.y, particle.radius + 1.1, 0, Math.PI * 2);
                     ctx.fillStyle =
                         `rgba(${color.r},${color.g},${color.b},${strength * 0.28})`;
                     ctx.fill();
                 }
             }
 
+            // A subtle point at the cursor makes the wire network feel connected.
             ctx.beginPath();
             ctx.arc(pointer.x, pointer.y, 2.1, 0, Math.PI * 2);
             ctx.fillStyle = `rgba(${color.r},${color.g},${color.b},0.48)`;
@@ -1358,6 +1319,7 @@ proxyInput.addEventListener("keydown", event => {
             particle.x += particle.vx * delta;
             particle.y += particle.vy * delta;
 
+            // Gentle drift keeps the movement organic rather than mechanical.
             particle.x += Math.sin(particle.phase) * 0.055 * delta;
 
             if (particle.y < -14) {
@@ -1371,30 +1333,15 @@ proxyInput.addEventListener("keydown", event => {
             const pulse = 0.72 + Math.sin(particle.phase * 1.7) * 0.2;
             const alpha = particle.twinkle * pulse;
 
+            // A faint halo and a crisp center make the particles easier to see.
             ctx.beginPath();
-            ctx.arc(
-                particle.x,
-                particle.y,
-                particle.radius * 3.2,
-                0,
-                Math.PI * 2
-            );
-
-            ctx.fillStyle =
-                `rgba(${color.r},${color.g},${color.b},${alpha * 0.055})`;
+            ctx.arc(particle.x, particle.y, particle.radius * 3.2, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${color.r},${color.g},${color.b},${alpha * 0.055})`;
             ctx.fill();
 
             ctx.beginPath();
-            ctx.arc(
-                particle.x,
-                particle.y,
-                particle.radius,
-                0,
-                Math.PI * 2
-            );
-
-            ctx.fillStyle =
-                `rgba(${color.r},${color.g},${color.b},${alpha * 0.58})`;
+            ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${color.r},${color.g},${color.b},${alpha * 0.58})`;
             ctx.fill();
         }
 
@@ -1408,7 +1355,6 @@ proxyInput.addEventListener("keydown", event => {
     }
 
     window.addEventListener("pointermove", updatePointer, { passive: true });
-
     window.addEventListener("pointerleave", () => {
         pointer.active = false;
     }, { passive: true });
@@ -1419,6 +1365,7 @@ proxyInput.addEventListener("keydown", event => {
 
     window.addEventListener("resize", resize, { passive: true });
 
+    // Don't run an expensive animation when the page is in the background.
     document.addEventListener("visibilitychange", () => {
         if (document.hidden) {
             cancelAnimationFrame(animationFrame);
@@ -1432,7 +1379,6 @@ proxyInput.addEventListener("keydown", event => {
     resize();
     draw();
 })();
-
 
 // =========================================
 // START
