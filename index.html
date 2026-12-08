@@ -7,358 +7,221 @@
 <title>Tavnana UBG</title>
 
 <style>
-/* =========================================
-   BANANA THEME
-========================================= */
 
 :root {
-    --bg: #101521;
-    --surface: rgba(29,39,57,.86);
-    --surface-hover: rgba(43,58,83,.96);
-    --border: rgba(96,165,250,.2);
-    --accent: #3b82f6;
-    --accent2: #22d3ee;
-    --accent-glow: rgba(59,130,246,.4);
-    --text: #f1f5ff;
-    --text-muted: #9baac3;
-    --status: #f87171;
-    --shadow: 0 12px 35px rgba(0,0,0,.35);
-    --particle-rgb: 70,155,255;
+    color-scheme: dark;
+    --bg: #101827;
+    --surface: #182438;
+    --surface-hover: #20314b;
+    --border: #2b3d58;
+    --accent: #5b9cff;
+    --accent2: #83b7ff;
+    --accent-glow: rgba(91,156,255,.18);
+    --text: #e8eef8;
+    --text-muted: #9baac0;
+    --status: #ff8585;
+    --shadow: 0 5px 18px rgba(0,0,0,.18);
 }
-
-/* =========================================
-   TAVBAV THEME
-========================================= */
 
 body.tavbav {
-    --bg: #f8dce9;
-    --surface: rgba(255,239,248,.88);
-    --surface-hover: rgba(255,225,241,.98);
-    --border: rgba(236,72,153,.25);
-    --accent: #ec4899;
-    --accent2: #a855f7;
-    --accent-glow: rgba(236,72,153,.35);
-    --text: #51233e;
-    --text-muted: #a15b80;
-    --status: #db2777;
-    --shadow: 0 12px 35px rgba(190,65,130,.15);
-    --particle-rgb: 236,72,153;
+    color-scheme: light;
+    --bg: #f7e5ee;
+    --surface: #fff7fb;
+    --surface-hover: #fceaf3;
+    --border: #edc9dc;
+    --accent: #cf4d8d;
+    --accent2: #a75ac4;
+    --accent-glow: rgba(207,77,141,.14);
+    --text: #48283b;
+    --text-muted: #986d84;
+    --status: #bd3478;
+    --shadow: 0 5px 18px rgba(120,48,88,.08);
 }
 
-/* =========================================
-   GLOBAL
-========================================= */
-
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
-    font-family: Inter,system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
-    background:
-        radial-gradient(ellipse at 10% 10%,rgba(37,99,235,.16),transparent 45%),
-        radial-gradient(ellipse at 90% 80%,rgba(6,182,212,.12),transparent 45%),
-        var(--bg);
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
     color: var(--text);
     margin: 0;
-    padding: 25px 24px;
+    padding: 24px;
     min-height: 100vh;
     overflow-x: hidden;
-    transition: background .4s,color .4s;
-}
-
-body.tavbav {
-    background:
-        radial-gradient(ellipse at 10% 10%,rgba(236,72,153,.2),transparent 45%),
-        radial-gradient(ellipse at 90% 80%,rgba(168,85,247,.16),transparent 45%),
-        var(--bg);
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    opacity: .22;
-    background-image: radial-gradient(circle,var(--accent) 1px,transparent 1.5px);
-    background-size: 35px 35px;
-}
-
-#bg-particles {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    pointer-events: none;
+    transition: background .2s, color .2s;
 }
 
 .container {
     position: relative;
-    z-index: 1;
     max-width: 1380px;
     margin: 0 auto;
 }
 
-/* =========================================
-   BRAND
-========================================= */
-
 #brand {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 13px;
     margin-bottom: 20px;
 }
 
 #brand-icon {
-    width: 52px;
-    height: 52px;
+    width: 46px;
+    height: 46px;
     display: grid;
     place-items: center;
-    border-radius: 16px;
-    font-size: 26px;
-    background: linear-gradient(135deg,var(--accent),var(--accent2));
-    color: white;
-    box-shadow: 0 5px 25px var(--accent-glow);
-    transform: rotate(-5deg);
+    border-radius: 10px;
+    font-size: 23px;
+    background: var(--accent);
+    color: #fff;
 }
 
 #brand-name {
-    font-size: 26px;
-    font-weight: 850;
-    letter-spacing: -1px;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -.7px;
 }
 
 #brand-subtitle {
     color: var(--text-muted);
-    font-size: 11px;
-    margin-top: 3px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
+    font-size: 12px;
+    margin-top: 4px;
 }
-
-/* =========================================
-   STATUS
-========================================= */
 
 #status {
     color: var(--status);
     margin-bottom: 13px;
     font-weight: 600;
-    font-size: 14px;
+    font-size: 13px;
 }
-
-/* =========================================
-   TOP BAR
-========================================= */
 
 #top-bar {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 14px;
-    margin-bottom: 18px;
-    padding: 15px 18px;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding: 13px;
     background: var(--surface);
-    backdrop-filter: blur(18px);
     border: 1px solid var(--border);
-    border-radius: 18px;
-    box-shadow: var(--shadow);
-    position: relative;
-    overflow: hidden;
-}
-
-#top-bar::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 8%;
-    right: 8%;
-    height: 2px;
-    background: linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);
+    border-radius: 9px;
 }
 
 #search {
     flex: 1;
     min-width: 200px;
     max-width: 500px;
-    padding: 12px 17px;
-    font-size: 15px;
-    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 14px;
+    border-radius: 7px;
     border: 1px solid var(--border);
-    background: rgba(0,0,0,.12);
+    background: var(--bg);
     color: var(--text);
     outline: none;
-    transition: .25s;
 }
 
-#search::placeholder {
-    color: var(--text-muted);
-}
-
-#search:focus {
+#search::placeholder, .import-row input::placeholder { color: var(--text-muted); }
+#search:focus, .import-row input:focus {
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-glow);
+    box-shadow: 0 0 0 2px var(--accent-glow);
 }
-
-/* =========================================
-   BUTTONS
-========================================= */
 
 .btn {
-    padding: 11px 17px;
-    background: var(--surface);
+    padding: 10px 14px;
+    background: var(--surface-hover);
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 7px;
     cursor: pointer;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
-    transition: .22s;
-    backdrop-filter: blur(10px);
+    transition: background .15s, border-color .15s;
 }
 
 .btn:hover {
-    transform: translateY(-2px);
-    background: var(--surface-hover);
+    background: var(--surface);
     border-color: var(--accent);
-    box-shadow: 0 5px 20px var(--accent-glow);
 }
-
-.btn:active {
-    transform: scale(.97);
-}
+.btn:active { transform: translateY(1px); }
 
 #theme-toggle {
-    background: linear-gradient(135deg,var(--surface),var(--surface-hover));
+    background: var(--accent);
     border-color: var(--accent);
-    color: var(--accent);
+    color: #fff;
 }
-
-/* =========================================
-   NAVIGATION TABS
-========================================= */
+#theme-toggle:hover { filter: brightness(1.08); }
 
 #main-tabs {
     display: flex;
-    gap: 9px;
-    margin-bottom: 22px;
-    padding: 8px;
+    gap: 4px;
+    margin-bottom: 20px;
+    padding: 5px;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 15px;
-    box-shadow: var(--shadow);
-    backdrop-filter: blur(15px);
+    border-radius: 9px;
 }
 
 .tab {
     flex: 1;
-    padding: 13px;
+    padding: 11px;
     border: 1px solid transparent;
-    border-radius: 10px;
+    border-radius: 6px;
     background: transparent;
     color: var(--text-muted);
-    font-weight: 750;
-    font-size: 14px;
+    font-weight: 700;
+    font-size: 13px;
     cursor: pointer;
-    transition: .2s;
 }
-
-.tab:hover {
-    color: var(--accent);
-    background: var(--surface-hover);
-}
-
-.tab.active {
-    color: white;
-    background: linear-gradient(120deg,var(--accent),var(--accent2));
-    box-shadow: 0 4px 15px var(--accent-glow);
-}
-
-/* =========================================
-   GAME LIBRARY
-========================================= */
+.tab:hover { color: var(--text); background: var(--surface-hover); }
+.tab.active { color: #fff; background: var(--accent); }
 
 #section-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: 27px 3px 15px;
+    margin: 24px 2px 13px;
 }
 
-#section-title {
-    font-size: 17px;
-    font-weight: 800;
-}
-
+#section-title { font-size: 17px; font-weight: 800; }
 #game-count {
     font-size: 12px;
     color: var(--text-muted);
-    padding: 6px 11px;
-    border-radius: 20px;
+    padding: 5px 9px;
+    border-radius: 6px;
     background: var(--surface);
     border: 1px solid var(--border);
 }
 
 #game-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill,minmax(175px,1fr));
-    gap: 17px;
+    grid-template-columns: repeat(auto-fill,minmax(165px,1fr));
+    gap: 13px;
 }
 
 .game-card {
-    position: relative;
     overflow: hidden;
     background: var(--surface);
-    backdrop-filter: blur(12px);
     color: var(--text);
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 8px;
     cursor: pointer;
-    padding: 10px;
-    text-align: center;
-    box-shadow: var(--shadow);
-    transition: transform .28s cubic-bezier(.22,1,.36,1),
-                border-color .25s,
-                background .25s,
-                box-shadow .25s;
+    padding: 8px;
+    text-align: left;
+    box-shadow: none;
+    transition: border-color .15s, background .15s;
 }
-
-body.tavbav .game-card {
-    background: linear-gradient(145deg,rgba(255,255,255,.8),rgba(255,224,241,.75));
-}
-
-.game-card::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 15%;
-    width: 70%;
-    height: 2px;
-    background: linear-gradient(90deg,transparent,var(--accent),var(--accent2),transparent);
-    opacity: .65;
-}
-
 .game-card:hover {
-    transform: translateY(-6px) scale(1.018);
     background: var(--surface-hover);
     border-color: var(--accent);
-    box-shadow: 0 15px 35px -8px var(--accent-glow);
 }
-
-.game-card:active {
-    transform: translateY(-1px) scale(.99);
-}
+.game-card:active { transform: translateY(1px); }
 
 .thumb-wrap {
     width: 100%;
     aspect-ratio: 1/1;
-    border-radius: 11px;
+    border-radius: 5px;
     overflow: hidden;
-    background: rgba(128,128,128,.12);
+    background: var(--bg);
     border: 1px solid var(--border);
 }
 
@@ -367,17 +230,12 @@ body.tavbav .game-card {
     height: 100%;
     object-fit: cover;
     display: block;
-    transition: transform .4s cubic-bezier(.22,1,.36,1);
-}
-
-.game-card:hover img {
-    transform: scale(1.07);
 }
 
 .game-title {
     display: block;
-    margin-top: 11px;
-    font-size: 14px;
+    margin: 9px 2px 2px;
+    font-size: 13px;
     font-weight: 700;
     line-height: 1.4;
     white-space: nowrap;
@@ -385,89 +243,57 @@ body.tavbav .game-card {
     text-overflow: ellipsis;
 }
 
-/* =========================================
-   GENERAL TOOL PANELS
-========================================= */
-
-.panel-heading {
-    margin: 25px 3px 16px;
-}
-
-.panel-heading h2 {
-    margin: 0 0 7px;
-    font-size: 23px;
-}
-
-.panel-heading span {
-    color: var(--text-muted);
-    font-size: 13px;
-}
+.panel-heading { margin: 24px 2px 14px; }
+.panel-heading h2 { margin: 0 0 6px; font-size: 21px; }
+.panel-heading span { color: var(--text-muted); font-size: 13px; }
 
 .tool-box {
-    padding: 20px;
+    padding: 17px;
     border: 1px solid var(--border);
-    border-radius: 17px;
+    border-radius: 9px;
     background: var(--surface);
-    backdrop-filter: blur(15px);
     box-shadow: var(--shadow);
 }
 
 .import-row {
     display: flex;
-    gap: 10px;
-    margin-bottom: 16px;
+    gap: 9px;
+    margin-bottom: 13px;
 }
-
 .import-row input {
     flex: 1;
     min-width: 0;
-    padding: 12px 15px;
-    border-radius: 11px;
+    padding: 11px 13px;
+    border-radius: 7px;
     border: 1px solid var(--border);
-    background: rgba(0,0,0,.12);
+    background: var(--bg);
     color: var(--text);
     outline: none;
-    font-size: 14px;
+    font-size: 13px;
 }
 
-.import-row input:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-glow);
-}
-
-.import-row input::placeholder {
-    color: var(--text-muted);
-}
-
-#music-status,
-#proxy-status {
+#music-status, #proxy-status {
     color: var(--text-muted);
     font-size: 13px;
     margin: 10px 0;
 }
-
-/* =========================================
-   MUSIC PLAYER
-========================================= */
 
 #youtube-player-container {
     position: relative;
     width: 100%;
     aspect-ratio: 16/9;
     max-height: 520px;
-    background: rgba(0,0,0,.3);
+    background: #080d16;
     border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 7px;
     overflow: hidden;
 }
-
 #youtube-player {
     display: none;
     width: 100%;
     height: 100%;
     border: none;
 }
-
 #youtube-placeholder {
     position: absolute;
     inset: 0;
@@ -476,162 +302,89 @@ body.tavbav .game-card {
     justify-content: center;
     align-items: center;
     color: var(--accent);
-    font-size: 45px;
+    font-size: 38px;
 }
-
-#youtube-placeholder p {
-    font-size: 14px;
-    color: var(--text-muted);
-}
-
-#music-panel h3 {
-    margin-top: 25px;
-}
+#youtube-placeholder p { font-size: 13px; color: var(--text-muted); }
+#music-panel h3 { margin-top: 23px; font-size: 15px; }
 
 .music-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 12px;
-    margin-top: 9px;
+    padding: 11px;
+    margin-top: 8px;
     border: 1px solid var(--border);
-    border-radius: 12px;
-    background: rgba(128,128,128,.07);
+    border-radius: 7px;
+    background: var(--bg);
 }
-
 .music-name {
     font-size: 13px;
     font-weight: 650;
     overflow: hidden;
     text-overflow: ellipsis;
 }
-
-.music-actions {
-    display: flex;
-    gap: 6px;
-}
-
+.music-actions { display: flex; gap: 6px; }
 .music-actions button {
     padding: 7px 10px;
-    border-radius: 8px;
+    border-radius: 6px;
     border: 1px solid var(--border);
     background: var(--surface-hover);
     color: var(--text);
     cursor: pointer;
 }
-
-.music-actions button:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-}
-
-/* =========================================
-   PROXY
-========================================= */
+.music-actions button:hover { border-color: var(--accent); }
 
 #proxy-frame {
     width: 100%;
     height: 75vh;
     border: 1px solid var(--border);
-    border-radius: 13px;
+    border-radius: 7px;
     background: #fff;
     display: block;
 }
 
-/* =========================================
-   GAME PLAYER
-========================================= */
-
 #player-controls {
     display: none;
-    margin-bottom: 14px;
-    gap: 10px;
+    margin-bottom: 12px;
+    gap: 9px;
     align-items: center;
 }
-
 #game-frame {
     display: none;
     width: 100%;
     height: 82vh;
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 8px;
     background: #000;
-    box-shadow: var(--shadow);
 }
 
-/* =========================================
-   FOOTER
-========================================= */
-
 #footer {
-    margin-top: 45px;
-    padding: 18px;
+    margin-top: 38px;
+    padding: 17px;
     border-top: 1px solid var(--border);
     text-align: center;
     color: var(--text-muted);
     font-size: 12px;
-    letter-spacing: 1px;
 }
-
-#footer span {
-    color: var(--accent);
-}
-
-/* =========================================
-   MOBILE
-========================================= */
+#footer span { color: var(--accent); }
 
 @media(max-width:600px) {
-    body {
-        padding: 17px 12px;
-    }
-
-    #game-list {
-        grid-template-columns: repeat(auto-fill,minmax(135px,1fr));
-        gap: 12px;
-    }
-
-    #brand-name {
-        font-size: 21px;
-    }
-
-    #game-frame {
-        height: 75vh;
-    }
-
-    .import-row {
-        flex-wrap: wrap;
-    }
-
-    .import-row input {
-        flex-basis: 100%;
-    }
-
-    .import-row .btn {
-        width: 100%;
-    }
-
-    .music-item {
-        flex-wrap: wrap;
-    }
-
-    #proxy-frame {
-        height: 65vh;
-    }
-
-    .tab {
-        padding: 12px 5px;
-        font-size: 12px;
-    }
+    body { padding: 15px 11px; }
+    #game-list { grid-template-columns: repeat(auto-fill,minmax(130px,1fr)); gap: 10px; }
+    #brand-name { font-size: 21px; }
+    #game-frame { height: 75vh; }
+    .import-row { flex-wrap: wrap; }
+    .import-row input { flex-basis: 100%; }
+    .import-row .btn { width: 100%; }
+    .music-item { flex-wrap: wrap; }
+    #proxy-frame { height: 65vh; }
+    .tab { padding: 11px 5px; font-size: 12px; }
 }
-
 @media(prefers-reduced-motion:reduce) {
-    *,*::before,*::after {
-        animation-duration: .01ms !important;
-        transition-duration: .01ms !important;
-    }
+    *,*::before,*::after { transition-duration: .01ms !important; }
 }
+
 </style>
 </head>
 
@@ -643,10 +396,10 @@ body.tavbav .game-card {
 
     <!-- BRAND -->
     <header id="brand">
-        <div id="brand-icon">✦</div>
+        <div id="brand-icon">T</div>
         <div>
             <div id="brand-name">Tavnana UBG</div>
-            <div id="brand-subtitle">Your little corner of games</div>
+            <div id="brand-subtitle">Games, music, and more</div>
         </div>
     </header>
 
@@ -669,7 +422,7 @@ body.tavbav .game-card {
     <section id="games-panel" class="tab-panel">
 
         <div id="section-heading">
-            <div id="section-title">✧ Game Library</div>
+            <div id="section-title">Game Library</div>
             <div id="game-count">Loading...</div>
         </div>
 
@@ -755,9 +508,9 @@ body.tavbav .game-card {
 
     <!-- FOOTER -->
     <footer id="footer">
-        <span>✦</span> Tavnana UBG <span>✦</span>
+        <span>—</span> Tavnana UBG <span>—</span>
         <br><br>
-        Made for playing.
+        <3.
     </footer>
 
 </div>
@@ -802,8 +555,6 @@ function applyTheme(theme) {
         localStorage.setItem("portal-theme", theme);
     } catch (e) {}
 
-    // Refresh particle shapes for the selected theme
-    initializeParticles();
 }
 
 function toggleTheme() {
@@ -820,171 +571,6 @@ try {
 } catch (e) {}
 
 
-// =========================================
-// PARTICLE SYSTEM
-// =========================================
-
-const canvas = document.getElementById("bg-particles");
-const ctx = canvas.getContext("2d");
-
-let particles = [];
-
-function resizeCanvas() {
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-
-    canvas.width = window.innerWidth * dpr;
-    canvas.height = window.innerHeight * dpr;
-
-    canvas.style.width = window.innerWidth + "px";
-    canvas.style.height = window.innerHeight + "px";
-
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-}
-
-function createParticle(randomX = true) {
-
-    const tavbav = document.body.classList.contains("tavbav");
-
-    const types = tavbav
-        ? ["circle","circle","star","heart","sparkle"]
-        : ["circle","circle","star","square","sparkle"];
-
-    return {
-        x: randomX ? Math.random() * window.innerWidth : -15,
-        y: Math.random() * window.innerHeight,
-        radius: Math.random() * 2.8 + 1,
-        speedX: Math.random() * .75 + .15,
-        speedY: (Math.random() - .5) * .35,
-        alpha: Math.random() * .55 + .15,
-        type: types[Math.floor(Math.random() * types.length)],
-        rotation: Math.random() * Math.PI * 2,
-        rotationSpeed: (Math.random() - .5) * .015
-    };
-}
-
-function initializeParticles() {
-
-    particles = [];
-
-    const count = Math.min(
-        160,
-        Math.floor(window.innerWidth * window.innerHeight / 6500)
-    );
-
-    for (let i = 0; i < count; i++) {
-        particles.push(createParticle());
-    }
-}
-
-function drawStar(x,y,radius,rotation) {
-
-    ctx.beginPath();
-
-    for (let i = 0; i < 10; i++) {
-
-        const r = i % 2 === 0 ? radius : radius * .4;
-        const angle = rotation + i * Math.PI / 5;
-
-        const px = x + Math.cos(angle) * r;
-        const py = y + Math.sin(angle) * r;
-
-        if (i === 0) ctx.moveTo(px,py);
-        else ctx.lineTo(px,py);
-    }
-
-    ctx.closePath();
-    ctx.fill();
-}
-
-function drawHeart(x,y,radius) {
-
-    ctx.beginPath();
-    ctx.moveTo(x,y + radius * .8);
-
-    ctx.bezierCurveTo(
-        x-radius*1.8,y-radius*.4,
-        x-radius*.8,y-radius*1.6,
-        x,y-radius*.5
-    );
-
-    ctx.bezierCurveTo(
-        x+radius*.8,y-radius*1.6,
-        x+radius*1.8,y-radius*.4,
-        x,y+radius*.8
-    );
-
-    ctx.fill();
-}
-
-function animateParticles() {
-
-    ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
-
-    const rgb = getComputedStyle(document.body)
-        .getPropertyValue("--particle-rgb").trim();
-
-    for (let i = 0; i < particles.length; i++) {
-
-        const p = particles[i];
-
-        p.x += p.speedX;
-        p.y += p.speedY;
-        p.rotation += p.rotationSpeed;
-
-        if (p.x - p.radius > window.innerWidth) {
-            particles[i] = createParticle(false);
-            continue;
-        }
-
-        if (p.y < -15) p.y = window.innerHeight + 15;
-        if (p.y > window.innerHeight + 15) p.y = -15;
-
-        ctx.save();
-
-        ctx.globalAlpha = p.alpha;
-        ctx.fillStyle = `rgb(${rgb})`;
-
-        if (p.type === "star") {
-
-            drawStar(p.x,p.y,p.radius*2.1,p.rotation);
-
-        } else if (p.type === "heart") {
-
-            drawHeart(p.x,p.y,p.radius*1.5);
-
-        } else if (p.type === "square") {
-
-            ctx.translate(p.x,p.y);
-            ctx.rotate(p.rotation);
-            ctx.fillRect(-p.radius,-p.radius,p.radius*2,p.radius*2);
-
-        } else if (p.type === "sparkle") {
-
-            ctx.fillRect(p.x-.5,p.y-p.radius*2,1,p.radius*4);
-            ctx.fillRect(p.x-p.radius*2,p.y-.5,p.radius*4,1);
-
-        } else {
-
-            ctx.beginPath();
-            ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
-            ctx.fill();
-        }
-
-        ctx.restore();
-    }
-
-    requestAnimationFrame(animateParticles);
-}
-
-window.addEventListener("resize",() => {
-    resizeCanvas();
-    initializeParticles();
-});
-
-resizeCanvas();
-initializeParticles();
-animateParticles();
 applyTheme(savedTheme);
 
 
