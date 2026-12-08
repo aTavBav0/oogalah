@@ -527,12 +527,12 @@ body.tavbav #main-tabs { background: rgba(43,29,49,.97); border-top-color: var(-
 <script>
 
 // =========================================
-// TV / MOVIES EMBED CLEANUP (BEST EFFORT)
+// TV / MOVIES EMBED BORDERS
 // =========================================
 
 const tvMoviesFrame = document.getElementById("tv-movies-frame");
 
-function tryHideMoviesHeaderFooter() {
+function addMoviesBorders() {
     try {
         const doc = tvMoviesFrame.contentDocument ||
                     tvMoviesFrame.contentWindow.document;
@@ -540,6 +540,7 @@ function tryHideMoviesHeaderFooter() {
         if (!doc) return;
 
         const style = doc.createElement("style");
+
         style.textContent = `
             header,
             footer,
@@ -549,31 +550,30 @@ function tryHideMoviesHeaderFooter() {
             #footer,
             .header,
             .footer {
-                display: none !important;
-                visibility: hidden !important;
-                height: 0 !important;
-                min-height: 0 !important;
-                margin: 0 !important;
-                padding: 0 !important;
-                border: 0 !important;
+                border: 2px solid var(--accent, #397bd5) !important;
+                border-radius: 8px !important;
+                box-sizing: border-box !important;
+            }
+
+            main,
+            #main,
+            .main,
+            .content,
+            #content {
+                border: 1px solid rgba(117, 170, 240, 0.3) !important;
+                border-radius: 8px !important;
             }
         `;
 
         (doc.head || doc.documentElement).appendChild(style);
 
-        doc.querySelectorAll(
-            "header, footer, body > header, body > footer, #header, #footer, .header, .footer"
-        ).forEach(element => {
-            element.remove();
-        });
     } catch (error) {
-        // Expected when the external website blocks cross-origin iframe access.
-        console.info("The embedded site does not allow header/footer cleanup from this page.");
+        console.info("The embedded website blocks external styling.");
     }
 }
 
-tvMoviesFrame.addEventListener("load", tryHideMoviesHeaderFooter);
-
+tvMoviesFrame.addEventListener("load", addMoviesBorders);
+    
 // =========================================
 // ELEMENTS
 // =========================================
