@@ -64,7 +64,7 @@ body {
     height: 100%;
     pointer-events: none;
     z-index: 0;
-    opacity: .52;
+    opacity: .72;
 }
 
 .container {
@@ -76,30 +76,7 @@ body {
     padding: 0 24px 30px;
 }
 
-#brand {
-    min-height: 66px;
-    display: flex;
-    align-items: center;
-    margin: 0;
-    padding: 0 8px;
-}
 
-#brand-icon { display: none !important; }
-
-#brand-name {
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -.7px;
-}
-#brand-name span { color: var(--accent2); }
-#brand-subtitle { display: none; }
-
-#status {
-    color: var(--status);
-    margin: 8px 0;
-    min-height: 16px;
-    font-size: 12px;
-}
 
 #top-bar {
     position: absolute;
@@ -367,6 +344,16 @@ body.tavbav #main-tabs { background: rgba(43,29,49,.97); border-top-color: var(-
     background: #fff;
     display: block;
 }
+
+#tv-movies-frame {
+    display: block;
+    width: 100%;
+    height: 78vh;
+    min-height: 520px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #080d16;
+}
 #player-controls {
     display: none;
     margin-bottom: 12px;
@@ -381,24 +368,8 @@ body.tavbav #main-tabs { background: rgba(43,29,49,.97); border-top-color: var(-
     border-radius: 8px;
     background: #000;
 }
-#footer {
-    margin-top: 35px;
-    padding: 17px;
-    border-top: 1px solid var(--border);
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 12px;
-}
-#footer span { color: var(--accent2); }
-
-@media (min-width: 900px) {
-    .container { padding-left: 28px; padding-right: 28px; }
-    #game-list { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
-}
 @media (max-width: 700px) {
     .container { padding: 0 12px 25px; }
-    #brand { min-height: 60px; }
-    #brand-name { font-size: 20px; }
     #top-bar {
         position: static;
         transform: none;
@@ -415,6 +386,7 @@ body.tavbav #main-tabs { background: rgba(43,29,49,.97); border-top-color: var(-
     .import-row .btn { width: 100%; }
     .music-item { flex-wrap: wrap; }
     #proxy-frame { height: 65vh; }
+    #tv-movies-frame { height: 72vh; min-height: 420px; }
 }
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { transition-duration: .01ms !important; }
@@ -429,14 +401,6 @@ body.tavbav #main-tabs { background: rgba(43,29,49,.97); border-top-color: var(-
 
 <div class="container">
 
-    <!-- BRAND -->
-    <header id="brand">
-        <div>
-            <div id="brand-name">Tavnana <span>UBG</span></div>
-            <div id="brand-subtitle">Games, music, and more</div>
-        </div>
-    </header>
-
     <div id="status">Loading games...</div>
 
     <!-- TOP BAR -->
@@ -450,6 +414,7 @@ body.tavbav #main-tabs { background: rgba(43,29,49,.97); border-top-color: var(-
         <button class="tab active" data-tab="games"><span class="tab-icon">▣</span><span>Games</span></button>
         <button class="tab" data-tab="music"><span class="tab-icon">♫</span><span>Music</span></button>
         <button class="tab" data-tab="proxy"><span class="tab-icon">▤</span><span>Browser</span></button>
+        <button class="tab" data-tab="tv-movies"><span class="tab-icon">▣</span><span>TV/Movies</span></button>
     </nav>
 
     <!-- GAMES -->
@@ -532,6 +497,23 @@ body.tavbav #main-tabs { background: rgba(43,29,49,.97); border-top-color: var(-
 
     </section>
 
+    <!-- TV / MOVIES -->
+    <section id="tv-movies-panel" class="tab-panel" style="display:none">
+        <div class="panel-heading">
+            <h2>TV/Movies</h2>
+            <span>Watch from the embedded player</span>
+        </div>
+
+        <iframe
+            id="tv-movies-frame"
+            src="https://breadsci-753.gifcreate.com/#movies"
+            title="TV and Movies"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
+    </section>
+
     <!-- GAME CONTROLS -->
     <div id="player-controls">
         <button class="btn" id="back-button">← Back to Games</button>
@@ -540,16 +522,57 @@ body.tavbav #main-tabs { background: rgba(43,29,49,.97); border-top-color: var(-
 
     <iframe id="game-frame" allowfullscreen></iframe>
 
-    <!-- FOOTER -->
-    <footer id="footer">
-        <span>—</span> Tavnana UBG <span>—</span>
-        <br><br>
-        Made for playing.
-    </footer>
-
 </div>
 
 <script>
+
+// =========================================
+// TV / MOVIES EMBED CLEANUP (BEST EFFORT)
+// =========================================
+
+const tvMoviesFrame = document.getElementById("tv-movies-frame");
+
+function tryHideMoviesHeaderFooter() {
+    try {
+        const doc = tvMoviesFrame.contentDocument ||
+                    tvMoviesFrame.contentWindow.document;
+
+        if (!doc) return;
+
+        const style = doc.createElement("style");
+        style.textContent = `
+            header,
+            footer,
+            body > header,
+            body > footer,
+            #header,
+            #footer,
+            .header,
+            .footer {
+                display: none !important;
+                visibility: hidden !important;
+                height: 0 !important;
+                min-height: 0 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                border: 0 !important;
+            }
+        `;
+
+        (doc.head || doc.documentElement).appendChild(style);
+
+        doc.querySelectorAll(
+            "header, footer, body > header, body > footer, #header, #footer, .header, .footer"
+        ).forEach(element => {
+            element.remove();
+        });
+    } catch (error) {
+        // Expected when the external website blocks cross-origin iframe access.
+        console.info("The embedded site does not allow header/footer cleanup from this page.");
+    }
+}
+
+tvMoviesFrame.addEventListener("load", tryHideMoviesHeaderFooter);
 
 // =========================================
 // ELEMENTS
@@ -562,8 +585,6 @@ const gameFrame = document.getElementById("game-frame");
 const controls = document.getElementById("player-controls");
 const topBar = document.getElementById("top-bar");
 const tabsNav = document.getElementById("main-tabs");
-const brand = document.getElementById("brand");
-const footer = document.getElementById("footer");
 const sectionHeading = document.getElementById("section-heading");
 const gameCount = document.getElementById("game-count");
 
@@ -797,8 +818,6 @@ async function launchGame(game) {
         sectionHeading.style.display = "none";
         tabsNav.style.display = "none";
         topBar.style.display = "none";
-        brand.style.display = "none";
-        footer.style.display = "none";
 
         controls.style.display = "flex";
         gameFrame.style.display = "block";
@@ -833,8 +852,6 @@ function closeGame() {
     sectionHeading.style.display = "flex";
     tabsNav.style.display = "flex";
     topBar.style.display = "flex";
-    brand.style.display = "flex";
-    footer.style.display = "block";
 
     currentTab = "games";
     document.querySelectorAll(".tab-panel").forEach(panel => panel.style.display = "none");
@@ -1142,62 +1159,223 @@ proxyInput.addEventListener("keydown",event => {
 
 
 // =========================================
-// BACKGROUND PARTICLES
+// BACKGROUND PARTICLES + CURSOR CONNECTIONS
 // =========================================
 (() => {
     const canvas = document.getElementById("bg-particles");
     const ctx = canvas.getContext("2d");
+
     let width = 0;
     let height = 0;
     let particles = [];
-    let frame = 0;
+    let animationFrame = 0;
+    let lastTime = 0;
+
+    const pointer = {
+        x: -1000,
+        y: -1000,
+        active: false
+    };
+
+    const SETTINGS = {
+        density: 1 / 14500,
+        minParticles: 38,
+        maxParticles: 105,
+        connectionDistance: 145,
+        cursorDistance: 190,
+        speed: 0.025,
+        pixelRatioLimit: 2
+    };
 
     function resize() {
-        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        const ratio = Math.min(
+            window.devicePixelRatio || 1,
+            SETTINGS.pixelRatioLimit
+        );
+
         width = window.innerWidth;
         height = window.innerHeight;
+
         canvas.width = Math.floor(width * ratio);
         canvas.height = Math.floor(height * ratio);
         canvas.style.width = width + "px";
         canvas.style.height = height + "px";
+
         ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-        const count = Math.min(65, Math.max(24, Math.floor(width * height / 24000)));
-        particles = Array.from({ length: count }, () => ({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            radius: Math.random() * 1.7 + .5,
-            speed: Math.random() * .22 + .07,
-            drift: (Math.random() - .5) * .18,
-            alpha: Math.random() * .35 + .12
-        }));
+        const count = Math.min(
+            SETTINGS.maxParticles,
+            Math.max(
+                SETTINGS.minParticles,
+                Math.floor(width * height * SETTINGS.density)
+            )
+        );
+
+        // Keep existing particles on resize to avoid a visible reset.
+        if (particles.length > count) {
+            particles.length = count;
+        }
+
+        while (particles.length < count) {
+            particles.push(createParticle(true));
+        }
     }
 
-    function draw() {
+    function createParticle(randomY = false) {
+        return {
+            x: Math.random() * width,
+            y: randomY ? Math.random() * height : height + 12,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: -(Math.random() * 0.16 + 0.045),
+            radius: Math.random() * 1.35 + 0.65,
+            phase: Math.random() * Math.PI * 2,
+            twinkle: Math.random() * 0.7 + 0.3
+        };
+    }
+
+    function getAccent() {
+        return document.body.classList.contains("tavbav")
+            ? { r: 225, g: 139, b: 192 }
+            : { r: 117, g: 170, b: 240 };
+    }
+
+    function drawConnections(color) {
+        const maxDistance = SETTINGS.connectionDistance;
+        const maxDistanceSquared = maxDistance * maxDistance;
+
+        // Fine, low-contrast links between nearby particles.
+        for (let i = 0; i < particles.length; i++) {
+            const a = particles[i];
+
+            for (let j = i + 1; j < particles.length; j++) {
+                const b = particles[j];
+                const dx = a.x - b.x;
+                const dy = a.y - b.y;
+                const distanceSquared = dx * dx + dy * dy;
+
+                if (distanceSquared < maxDistanceSquared) {
+                    const distance = Math.sqrt(distanceSquared);
+                    const strength = 1 - distance / maxDistance;
+
+                    ctx.beginPath();
+                    ctx.moveTo(a.x, a.y);
+                    ctx.lineTo(b.x, b.y);
+                    ctx.strokeStyle =
+                        `rgba(${color.r},${color.g},${color.b},${strength * 0.13})`;
+                    ctx.lineWidth = 0.7;
+                    ctx.stroke();
+                }
+            }
+        }
+
+        // Cursor acts like a temporary node: nearby particles connect to it.
+        if (pointer.active) {
+            for (const particle of particles) {
+                const dx = particle.x - pointer.x;
+                const dy = particle.y - pointer.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (distance < SETTINGS.cursorDistance) {
+                    const strength = 1 - distance / SETTINGS.cursorDistance;
+
+                    ctx.beginPath();
+                    ctx.moveTo(pointer.x, pointer.y);
+                    ctx.lineTo(particle.x, particle.y);
+                    ctx.strokeStyle =
+                        `rgba(${color.r},${color.g},${color.b},${strength * 0.48})`;
+                    ctx.lineWidth = 0.85;
+                    ctx.stroke();
+
+                    // Small node highlight where each wire meets a particle.
+                    ctx.beginPath();
+                    ctx.arc(particle.x, particle.y, particle.radius + 1.1, 0, Math.PI * 2);
+                    ctx.fillStyle =
+                        `rgba(${color.r},${color.g},${color.b},${strength * 0.28})`;
+                    ctx.fill();
+                }
+            }
+
+            // A subtle point at the cursor makes the wire network feel connected.
+            ctx.beginPath();
+            ctx.arc(pointer.x, pointer.y, 2.1, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${color.r},${color.g},${color.b},0.48)`;
+            ctx.fill();
+        }
+    }
+
+    function draw(time = 0) {
+        animationFrame = requestAnimationFrame(draw);
+
+        const delta = lastTime ? Math.min((time - lastTime) / 16.67, 2) : 1;
+        lastTime = time;
+
         ctx.clearRect(0, 0, width, height);
-        const light = document.body.classList.contains("tavbav");
-        const rgb = light ? "225,139,192" : "117,170,240";
+
+        const color = getAccent();
 
         for (const particle of particles) {
-            particle.y -= particle.speed;
-            particle.x += particle.drift;
-            if (particle.y < -5) {
-                particle.y = height + 5;
+            particle.phase += 0.012 * delta;
+
+            particle.x += particle.vx * delta;
+            particle.y += particle.vy * delta;
+
+            // Gentle drift keeps the movement organic rather than mechanical.
+            particle.x += Math.sin(particle.phase) * 0.055 * delta;
+
+            if (particle.y < -14) {
+                Object.assign(particle, createParticle(false));
                 particle.x = Math.random() * width;
             }
-            if (particle.x < -5) particle.x = width + 5;
-            if (particle.x > width + 5) particle.x = -5;
+
+            if (particle.x < -12) particle.x = width + 12;
+            if (particle.x > width + 12) particle.x = -12;
+
+            const pulse = 0.72 + Math.sin(particle.phase * 1.7) * 0.2;
+            const alpha = particle.twinkle * pulse;
+
+            // A faint halo and a crisp center make the particles easier to see.
+            ctx.beginPath();
+            ctx.arc(particle.x, particle.y, particle.radius * 3.2, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${color.r},${color.g},${color.b},${alpha * 0.055})`;
+            ctx.fill();
 
             ctx.beginPath();
-            ctx.fillStyle = `rgba(${rgb},${particle.alpha})`;
             ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${color.r},${color.g},${color.b},${alpha * 0.58})`;
             ctx.fill();
         }
 
-        frame = requestAnimationFrame(draw);
+        drawConnections(color);
     }
 
+    function updatePointer(event) {
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+        pointer.active = true;
+    }
+
+    window.addEventListener("pointermove", updatePointer, { passive: true });
+    window.addEventListener("pointerleave", () => {
+        pointer.active = false;
+    }, { passive: true });
+
+    window.addEventListener("blur", () => {
+        pointer.active = false;
+    });
+
     window.addEventListener("resize", resize, { passive: true });
+
+    // Don't run an expensive animation when the page is in the background.
+    document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+            cancelAnimationFrame(animationFrame);
+        } else {
+            lastTime = 0;
+            cancelAnimationFrame(animationFrame);
+            animationFrame = requestAnimationFrame(draw);
+        }
+    });
+
     resize();
     draw();
 })();
