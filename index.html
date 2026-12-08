@@ -1,403 +1,574 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Game Portal</title>
-  <style>
-    /* Default: Banana Theme (Blue / Dark Grey) */
-    :root {
-      --bg: #12151c;
-      --surface: rgba(30, 36, 48, 0.72);
-      --surface-hover: rgba(42, 50, 66, 0.92);
-      --border: rgba(255, 255, 255, 0.09);
-      --accent: #3b82f6;
-      --accent-glow: rgba(59, 130, 246, 0.35);
-      --text: #f3f4f6;
-      --text-muted: #9ca3af;
-      --status: #f87171;
-      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
-      --particle-rgb: 59, 130, 246;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Portal</title>
 
-    /* Tavbav Theme (Lightish Greyish-Purple & Purple) */
-    body.tavbav {
-      --bg: #e6e2f0;
-      --surface: rgba(248, 246, 253, 0.78);
-      --surface-hover: rgba(255, 255, 255, 0.96);
-      --border: rgba(124, 58, 237, 0.16);
-      --accent: #7c3aed;
-      --accent-glow: rgba(124, 58, 237, 0.28);
-      --text: #1f1933;
-      --text-muted: #5c5375;
-      --status: #dc2626;
-      --shadow: 0 10px 25px -5px rgba(68, 43, 120, 0.14);
-      --particle-rgb: 124, 58, 237;
-    }
+<style>
+:root {
+    --bg: #12151c;
+    --surface: rgba(30, 36, 48, 0.72);
+    --surface-hover: rgba(42, 50, 66, 0.92);
+    --border: rgba(255, 255, 255, 0.09);
+    --accent: #3b82f6;
+    --accent-glow: rgba(59, 130, 246, 0.35);
+    --text: #f3f4f6;
+    --text-muted: #9ca3af;
+    --status: #f87171;
+    --shadow: 0 10px 25px -5px rgba(0,0,0,0.45);
+    --particle-rgb: 59, 130, 246;
+}
 
-    * {
-      box-sizing: border-box;
-    }
+body.tavbav {
+    --bg: #e6e2f0;
+    --surface: rgba(248,246,253,0.78);
+    --surface-hover: rgba(255,255,255,0.96);
+    --border: rgba(124,58,237,0.16);
+    --accent: #7c3aed;
+    --accent-glow: rgba(124,58,237,0.28);
+    --text: #1f1933;
+    --text-muted: #5c5375;
+    --status: #dc2626;
+    --shadow: 0 10px 25px -5px rgba(68,43,120,0.14);
+    --particle-rgb: 124, 58, 237;
+}
 
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter',system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 28px 24px;
+    min-height: 100vh;
+    transition: background 0.35s ease,color 0.35s ease;
+    overflow-x: hidden;
+}
+
+#bg-particles {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    max-width: 1380px;
+    margin: 0 auto;
+}
+
+#status {
+    color: var(--status);
+    margin-bottom: 14px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+#top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 24px;
+    padding: 14px 18px;
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    transition: 0.35s ease;
+}
+
+#search {
+    flex: 1;
+    min-width: 220px;
+    max-width: 420px;
+    padding: 11px 16px;
+    font-size: 15px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: rgba(128,128,128,0.08);
+    color: var(--text);
+    outline: none;
+    transition: 0.25s ease;
+}
+
+#search::placeholder {
+    color: var(--text-muted);
+}
+
+#search:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+#game-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(175px,1fr));
+    gap: 16px;
+}
+
+.game-card {
+    background: var(--surface);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    cursor: pointer;
+    padding: 10px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s cubic-bezier(0.22,1,0.36,1),
+                border-color 0.25s ease,
+                background 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-5px) scale(1.015);
+    background: var(--surface-hover);
+    border-color: var(--accent);
+    box-shadow: 0 14px 28px -6px var(--accent-glow);
+}
+
+.game-card:active {
+    transform: translateY(-1px) scale(0.99);
+}
+
+.thumb-wrap {
+    width: 100%;
+    aspect-ratio: 1/1;
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(128,128,128,0.12);
+}
+
+.game-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
+}
+
+.game-card:hover img {
+    transform: scale(1.06);
+}
+
+.game-title {
+    display: block;
+    margin-top: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#player-controls {
+    display: none;
+    margin-bottom: 14px;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn {
+    padding: 10px 16px;
+    background: var(--surface);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    background: var(--surface-hover);
+    border-color: var(--accent);
+    box-shadow: 0 4px 14px var(--accent-glow);
+}
+
+#theme-toggle {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+#game-frame {
+    display: none;
+    width: 100%;
+    height: 82vh;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: #000;
+    box-shadow: var(--shadow);
+}
+
+@media(max-width:600px) {
     body {
-      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      margin: 0;
-      padding: 28px 24px;
-      min-height: 100vh;
-      transition: background 0.35s ease, color 0.35s ease;
-      overflow-x: hidden;
-    }
-
-    /* Fullscreen Background Particle Canvas */
-    #bg-particles {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 1380px;
-      margin: 0 auto;
-    }
-
-    #top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 24px;
-      padding: 14px 18px;
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: var(--shadow);
-      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-    }
-
-    #status {
-      color: var(--status);
-      margin-bottom: 14px;
-      font-weight: 600;
-      font-size: 14px;
-    }
-
-    #search {
-      flex: 1;
-      min-width: 220px;
-      max-width: 420px;
-      padding: 11px 16px;
-      font-size: 15px;
-      border-radius: 11px;
-      border: 1px solid var(--border);
-      background: rgba(128, 128, 128, 0.08);
-      color: var(--text);
-      outline: none;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-    }
-
-    #search::placeholder {
-      color: var(--text-muted);
-    }
-
-    #search:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
-      background: rgba(128, 128, 128, 0.12);
+        padding: 16px 12px;
     }
 
     #game-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 16px;
-    }
-
-    .game-card {
-      background: var(--surface);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      cursor: pointer;
-      padding: 10px;
-      text-align: center;
-      box-shadow: var(--shadow);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.25s ease,
-                  background 0.25s ease,
-                  box-shadow 0.25s ease;
-    }
-
-    .game-card:hover {
-      transform: translateY(-5px) scale(1.015);
-      background: var(--surface-hover);
-      border-color: var(--accent);
-      box-shadow: 0 14px 28px -6px var(--accent-glow);
-    }
-
-    .game-card:active {
-      transform: translateY(-1px) scale(0.99);
-    }
-
-    .thumb-wrap {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 10px;
-      overflow: hidden;
-      background: rgba(128, 128, 128, 0.12);
-    }
-
-    .game-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .game-card:hover img {
-      transform: scale(1.06);
-    }
-
-    .game-title {
-      display: block;
-      margin-top: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 1.3;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    #player-controls {
-      display: none;
-      margin-bottom: 14px;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .btn {
-      padding: 10px 16px;
-      background: var(--surface);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 600;
-      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-      background: var(--surface-hover);
-      border-color: var(--accent);
-      box-shadow: 0 4px 14px var(--accent-glow);
-    }
-
-    .btn:active {
-      transform: translateY(0);
-    }
-
-    #theme-toggle {
-      border-color: var(--accent);
-      color: var(--accent);
+        grid-template-columns: repeat(auto-fill,minmax(135px,1fr));
     }
 
     #game-frame {
-      display: none;
-      width: 100%;
-      height: 82vh;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      background: #000;
-      box-shadow: var(--shadow);
+        height: 75vh;
     }
-  </style>
+}
+</style>
 </head>
+
 <body>
 
-  <canvas id="bg-particles"></canvas>
+<canvas id="bg-particles"></canvas>
 
-  <div class="container">
+<div class="container">
+
     <div id="status">Loading games...</div>
 
     <div id="top-bar">
-      <input type="text" id="search" placeholder="Search games..." />
-      <button id="theme-toggle" class="btn" onclick="toggleTheme()">Theme: Banana</button>
+        <input type="text" id="search" placeholder="Search games...">
+        <button id="theme-toggle" class="btn">Theme: Banana</button>
     </div>
 
     <div id="game-list"></div>
 
     <div id="player-controls">
-      <button class="btn" onclick="closeGame()">← Back to Games</button>
-      <button class="btn" onclick="document.getElementById('game-frame').requestFullscreen()">Fullscreen</button>
+        <button class="btn" id="back-button">← Back to Games</button>
+        <button class="btn" id="fullscreen-button">Fullscreen</button>
     </div>
-    <iframe id="game-frame"></iframe>
-  </div>
 
-  <script>
-    // Theme Setup & Persistence
-    const themeBtn = document.getElementById("theme-toggle");
+    <iframe id="game-frame" allowfullscreen></iframe>
 
-    function applyTheme(theme) {
-      if (theme === "tavbav") {
+</div>
+
+<script>
+// ==============================
+// THEME SYSTEM
+// ==============================
+
+const themeBtn = document.getElementById("theme-toggle");
+
+function applyTheme(theme) {
+    if (theme === "tavbav") {
         document.body.classList.add("tavbav");
         themeBtn.textContent = "Theme: Tavbav";
-      } else {
+    } else {
         document.body.classList.remove("tavbav");
         themeBtn.textContent = "Theme: Banana";
-      }
-      localStorage.setItem("portal-theme", theme);
     }
 
-    function toggleTheme() {
-      const isTavbav = document.body.classList.contains("tavbav");
-      applyTheme(isTavbav ? "banana" : "tavbav");
+    try {
+        localStorage.setItem("portal-theme", theme);
+    } catch (e) {
+        console.warn("Theme persistence unavailable:", e);
     }
+}
 
-    applyTheme(localStorage.getItem("portal-theme") || "banana");
+function toggleTheme() {
+    const isTavbav = document.body.classList.contains("tavbav");
+    applyTheme(isTavbav ? "banana" : "tavbav");
+}
 
-    // Left-to-Right Drifting Background Particles
-    const canvas = document.getElementById("bg-particles");
-    const ctx = canvas.getContext("2d");
-    let particles = [];
+themeBtn.addEventListener("click", toggleTheme);
 
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener("resize", resizeCanvas);
-    resizeCanvas();
+let savedTheme = "banana";
 
-    function createParticle(randomX = true) {
-      return {
-        x: randomX ? Math.random() * canvas.width : -10,
-        y: Math.random() * canvas.height,
+try {
+    savedTheme = localStorage.getItem("portal-theme") || "banana";
+} catch (e) {}
+
+applyTheme(savedTheme);
+
+
+// ==============================
+// BACKGROUND PARTICLES
+// ==============================
+
+const canvas = document.getElementById("bg-particles");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+
+    canvas.style.width = window.innerWidth + "px";
+    canvas.style.height = window.innerHeight + "px";
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function createParticle(randomX = true) {
+    return {
+        x: randomX ? Math.random() * window.innerWidth : -10,
+        y: Math.random() * window.innerHeight,
         radius: Math.random() * 2.6 + 1,
-        speedX: Math.random() * 1.1 + 0.35, // Smooth left-to-right drift
-        speedY: (Math.random() - 0.5) * 0.25, // Subtle vertical float
+        speedX: Math.random() * 1.1 + 0.35,
+        speedY: (Math.random() - 0.5) * 0.25,
         alpha: Math.random() * 0.45 + 0.15
-      };
+    };
+}
+
+function initializeParticles() {
+    particles = [];
+
+    const count = Math.min(
+        75,
+        Math.floor(window.innerWidth * window.innerHeight / 18000)
+    );
+
+    for (let i = 0; i < count; i++) {
+        particles.push(createParticle());
     }
+}
 
-    const particleCount = Math.min(75, Math.floor((window.innerWidth * window.innerHeight) / 18000));
-    for (let i = 0; i < particleCount; i++) {
-      particles.push(createParticle(true));
-    }
+function animateParticles() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-    function animateParticles() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const rgb = getComputedStyle(document.body).getPropertyValue("--particle-rgb").trim() || "59, 130, 246";
+    const rgb = getComputedStyle(document.body)
+        .getPropertyValue("--particle-rgb").trim() || "59,130,246";
 
-      for (let i = 0; i < particles.length; i++) {
+    for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
+
         p.x += p.speedX;
         p.y += p.speedY;
 
-        // Respawn on the left edge once it flies past the right edge
-        if (p.x - p.radius > canvas.width) {
-          particles[i] = createParticle(false);
-          continue;
+        if (p.x - p.radius > window.innerWidth) {
+            particles[i] = createParticle(false);
+            continue;
         }
-        if (p.y < -10) p.y = canvas.height + 10;
-        if (p.y > canvas.height + 10) p.y = -10;
+
+        if (p.y < -10) p.y = window.innerHeight + 10;
+        if (p.y > window.innerHeight + 10) p.y = -10;
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${rgb}, ${p.alpha})`;
+        ctx.fillStyle = `rgba(${rgb},${p.alpha})`;
         ctx.fill();
-      }
-
-      requestAnimationFrame(animateParticles);
-    }
-    animateParticles();
-
-    // Game Loader Logic
-    const ZONES_URL = "./zones.json";
-    const GH_RAW = ["https://githubusercontent.com", "gn-math"].join("/");
-    const HTML_CDN = GH_RAW + "/html/main";
-    const COVER_CDN = GH_RAW + "/covers/main";
-
-    let allGames = [];
-    const statusEl = document.getElementById("status");
-
-    async function loadGames() {
-      try {
-        const res = await fetch(ZONES_URL);
-        if (!res.ok) throw new Error("HTTP " + res.status + " loading zones.json");
-        allGames = await res.json();
-        statusEl.textContent = "";
-        renderGames(allGames);
-      } catch (err) {
-        statusEl.textContent = "Failed to load zones.json: " + err.message + " (Make sure you are running on a web server like GitHub Pages or localhost, not file://)";
-      }
     }
 
-    function renderGames(games) {
-      const container = document.getElementById("game-list");
-      container.innerHTML = "";
-
-      games.forEach(game => {
-        if (game.id < 0) return;
-        const card = document.createElement("button");
-        card.className = "game-card";
-        
-        const imgUrl = game.cover.replace("{COVER_URL}", COVER_CDN);
-card.innerHTML = `
-  <div class="thumb-wrap">
-    <img src="${imgUrl}" loading="lazy" alt="${game.name}">
-  </div>
-  <span class="game-title">${game.name}</span>
-`;
-card.onclick = () => launchGame(game);
-container.appendChild(card);
-});
+    requestAnimationFrame(animateParticles);
 }
-async function launchGame(game) {
+
+window.addEventListener("resize", () => {
+    resizeCanvas();
+    initializeParticles();
+});
+
+resizeCanvas();
+initializeParticles();
+animateParticles();
+
+
+// ==============================
+// GAME LOADER
+// ==============================
+
+const ZONES_URL = "./zones.json";
+
+const GH_RAW = "https://raw.githubusercontent.com/gn-math";
+const HTML_CDN = GH_RAW + "/html/main";
+const COVER_CDN = GH_RAW + "/covers/main";
+
+let allGames = [];
+
+const statusEl = document.getElementById("status");
+const gameList = document.getElementById("game-list");
 const frame = document.getElementById("game-frame");
 const controls = document.getElementById("player-controls");
-const list = document.getElementById("game-list");
 const topBar = document.getElementById("top-bar");
-const gameUrl = game.url.replace("{HTML_URL}", HTML_CDN);
-statusEl.textContent = "Loading " + game.name + "...";
-try {
-const htmlRes = await fetch(gameUrl);
-if (!htmlRes.ok) throw new Error("HTTP " + htmlRes.status);
-const htmlText = await htmlRes.text();
-statusEl.textContent = "";
-list.style.display = "none";
-topBar.style.display = "none";
-controls.style.display = "flex";
-frame.style.display = "block";
-frame.srcdoc = htmlText;
-} catch (err) {
-statusEl.textContent = "Error loading game: " + err.message;
+
+
+// Load games from zones.json
+
+async function loadGames() {
+    try {
+        statusEl.textContent = "Loading games...";
+
+        const response = await fetch(ZONES_URL);
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data)) {
+            throw new Error("zones.json does not contain an array.");
+        }
+
+        allGames = data;
+
+        statusEl.textContent = "";
+
+        renderGames(allGames);
+
+    } catch (error) {
+        statusEl.textContent = "Failed to load zones.json: " + error.message;
+
+        console.error("Game loading error:", error);
+    }
 }
+
+
+// Render game cards
+
+function renderGames(games) {
+    gameList.innerHTML = "";
+
+    games.forEach(game => {
+        if (!game || game.id < 0 || !game.name || !game.cover) {
+            return;
+        }
+
+        const card = document.createElement("button");
+        card.className = "game-card";
+        card.type = "button";
+
+        const thumb = document.createElement("div");
+        thumb.className = "thumb-wrap";
+
+        const img = document.createElement("img");
+
+        img.src = game.cover.replace("{COVER_URL}", COVER_CDN);
+        img.loading = "lazy";
+        img.alt = game.name;
+
+        img.onerror = () => {
+            img.style.visibility = "hidden";
+        };
+
+        const title = document.createElement("span");
+        title.className = "game-title";
+        title.textContent = game.name;
+
+        thumb.appendChild(img);
+        card.appendChild(thumb);
+        card.appendChild(title);
+
+        card.addEventListener("click", () => {
+            launchGame(game);
+        });
+
+        gameList.appendChild(card);
+    });
+
+    if (gameList.children.length === 0) {
+        statusEl.textContent = "No games found.";
+    } else {
+        statusEl.textContent = "";
+    }
 }
+
+
+// Launch selected game
+
+async function launchGame(game) {
+    if (!game.url) {
+        statusEl.textContent = "This game has no URL.";
+        return;
+    }
+
+    const gameUrl = game.url.replace("{HTML_URL}", HTML_CDN);
+
+    statusEl.textContent = "Loading " + game.name + "...";
+
+    try {
+        const response = await fetch(gameUrl);
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        const htmlText = await response.text();
+
+        gameList.style.display = "none";
+        topBar.style.display = "none";
+
+        controls.style.display = "flex";
+        frame.style.display = "block";
+
+        frame.srcdoc = htmlText;
+
+        statusEl.textContent = "";
+
+    } catch (error) {
+        statusEl.textContent = "Error loading game: " + error.message;
+
+        console.error("Game launch error:", error);
+    }
+}
+
+
+// Return to game list
+
 function closeGame() {
-const frame = document.getElementById("game-frame");
-frame.srcdoc = "";
-frame.style.display = "none";
-document.getElementById("player-controls").style.display = "none";
-document.getElementById("game-list").style.display = "grid";
-document.getElementById("top-bar").style.display = "flex";
+    frame.srcdoc = "";
+    frame.removeAttribute("src");
+
+    frame.style.display = "none";
+    controls.style.display = "none";
+
+    gameList.style.display = "grid";
+    topBar.style.display = "flex";
+
+    statusEl.textContent = "";
 }
-document.getElementById("search").addEventListener("input", (e) => {
-const term = e.target.value.toLowerCase();
-renderGames(allGames.filter(g => g.name.toLowerCase().includes(term)));
+
+
+// Search
+
+document.getElementById("search").addEventListener("input", event => {
+    const term = event.target.value.toLowerCase().trim();
+
+    const filteredGames = allGames.filter(game =>
+        game.name && game.name.toLowerCase().includes(term)
+    );
+
+    renderGames(filteredGames);
 });
+
+
+// Player controls
+
+document.getElementById("back-button").addEventListener("click", closeGame);
+
+document.getElementById("fullscreen-button").addEventListener("click", () => {
+    if (frame.requestFullscreen) {
+        frame.requestFullscreen();
+    }
+});
+
+
+// Start
+
 loadGames();
+
+</script>
+
+</body>
+</html>
