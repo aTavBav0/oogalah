@@ -357,7 +357,12 @@
         card.className = "game-card";
         
         const imgUrl = game.cover.replace("{COVER_URL}", COVER_CDN);
-card.innerHTML = <div class="thumb-wrap"> <img src="${imgUrl}" loading="lazy" alt="${game.name}"> </div> <span class="game-title">${game.name}</span>;
+card.innerHTML = `
+  <div class="thumb-wrap">
+    <img src="${imgUrl}" loading="lazy" alt="${game.name}">
+  </div>
+  <span class="game-title">${game.name}</span>
+`;
 card.onclick = () => launchGame(game);
 container.appendChild(card);
 });
